@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>शुभविवाह निमंत्रण | चि. अथर्व आणि चि. सौ. कां. श्रावणी</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700;800&family=Yatra+One&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --maroon: #4e0714;
+      --deep-maroon: #2d030b;
+      --emerald: #0a4d3c;
+      --gold: #e5b84b;
+      --gold-light: #fae19d;
+      --gold-dark: #b38222;
+      --cream: #fff9ed;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Serif Devanagari', serif;
+      background-color: var(--deep-maroon);
+      color: var(--cream);
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      background-image: radial-gradient(circle at top, #6b0d1e 0%, #2d030b 75%);
+    }
+
+    /* Opening Curtain Overlay */
+    #curtain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #3b040e 0%, #5c0918 50%, #0a4d3c 100%);
+      border: 8px double var(--gold);
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+    }
+
+    #curtain-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .ganesh-emblem {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 46px;
+      color: var(--gold-light);
+      background: rgba(0, 0, 0, 0.25);
+      box-shadow: 0 0 25px rgba(229, 184, 75, 0.4);
+      margin-bottom: 16px;
+      animation: pulseGlow 2.5s infinite ease-in-out;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(229, 184, 75, 0.35); }
+      50% { transform: scale(1.05); box-shadow: 0 0 35px rgba(229, 184, 75, 0.7); }
+    }
+
+    .open-btn {
+      margin-top: 24px;
+      padding: 14px 32px;
+      font-family: 'Yatra One', cursive;
+      font-size: 1.2rem;
+      color: var(--deep-maroon);
+      background: linear-gradient(45deg, var(--gold-dark), var(--gold-light), var(--gold));
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+      transition: transform 0.2s ease;
+    }
+
+    .open-btn:hover {
+      transform: scale(1.04);
+    }
+
+    /* Main Card Container */
+    .card-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      background: linear-gradient(180deg, var(--maroon) 0%, #3a040e 45%, var(--emerald) 100%);
+      border-left: 10px solid transparent;
+      border-right: 10px solid transparent;
+      border-image: repeating-linear-gradient(
+        45deg,
+        var(--gold),
+        var(--gold) 10px,
+        var(--emerald) 10px,
+        var(--emerald) 20px
+      ) 10;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+      padding: 0 18px 40px;
+      overflow: hidden;
+    }
+
+    /* Paithani Zari Top & Bottom Borders */
+    .paithani-border {
+      height: 18px;
+      margin: 0 -18px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--gold-dark) 0px,
+        var(--gold-light) 12px,
+        var(--emerald) 12px,
+        var(--emerald) 24px,
+        var(--maroon) 24px,
+        var(--maroon) 36px
+      );
+      border-top: 2px solid var(--gold);
+      border-bottom: 2px solid var(--gold);
+    }
+
+    /* Mundavalya Pearl Arch */
+    .mundavalya-arch {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin: 0 -10px 10px;
+      pointer-events: none;
+    }
+
+    .pearl-strand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      animation: sway 3.5s ease-in-out infinite alternate;
+    }
+
+    .pearl {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffffff, #e6dcc8);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.5);
+    }
+
+    .pearl.gold-bead {
+      background: radial-gradient(circle at 30% 30%, var(--gold-light), var(--gold-dark));
+      width: 9px;
+      height: 9px;
+    }
+
+    @keyframes sway {
+      from { transform: rotate(-2deg); }
+      to { transform: rotate(2deg); }
+    }
+
+    /* Sound Control Floating Button */
+    .sound-toggle {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 900;
+      background: var(--gold);
+      color: var(--deep-maroon);
+      border: 2px solid var(--cream);
+      border-radius: 50px;
+      padding: 8px 14px;
+      font-family: 'Noto Serif Devanagari', serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.5);
+    }
+
+    /* Typography & Sections */
+    .section {
+      text-align: center;
+      margin-top: 22px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .shree-header {
+      font-family: 'Yatra One', cursive;
+      color: var(--gold-light);
+      font-size: 1.15rem;
+      letter-spacing: 1px;
+    }
+
+    .shloka {
+      font-size: 0.9rem;
+      color: #f7e6c4;
+      line-height: 1.65;
+      margin-top: 8px;
+      padding: 10px;
+      background: rgba(0, 0, 0, 0.22);
+      border-radius: 10px;
+      border: 1px solid rgba(229, 184, 75, 0.3);
+    }
+
+    .invite-badge {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 6px 24px;
+      border-top: 1px solid var(--gold);
+      border-bottom: 1px solid var(--gold);
+      font-family: 'Yatra One', cursive;
+      font-size: 1.45rem;
+      color: var(--gold);
+    }
+
+    .intro-text {
+      font-size: 0.96rem;
+      line-height: 1.7;
+      margin-top: 12px;
+      color: var(--cream);
+    }
+
+    /* Couple Box */
+    .couple-box {
+      margin-top: 18px;
+      padding: 22px 14px;
+      background: linear-gradient(145deg, rgba(10, 77, 60, 0.65), rgba(45, 3, 11, 0.75));
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      box-shadow: inset 0 0 20px rgba(229, 184, 75, 0.2);
+    }
+
+    .person-title {
+      font-size: 0.92rem;
+      color: var(--gold-light);
+    }
+
+    .person-name {
+      font-family: 'Yatra One', cursive;
+      font-size: 1.95rem;
+      color: var(--gold);
+      margin: 4px 0;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+    }
+
+    .parents-name {
+      font-size: 0.86rem;
+      color: #f3e4c8;
+      line-height: 1.5;
+    }
+
+    .weds-divider {
+      margin: 14px auto;
+      font-family: 'Yatra One', cursive;
+      font-size: 1.25rem;
+      color: var(--deep-maroon);
+      background: var(--gold);
+      width: 84px;
+      padding: 4px 0;
+      border-radius: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+    }
+
+    /* Countdown Timer */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .time-box {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      padding: 10px 4px;
+    }
+
+    .time-num {
+      font-family: 'Yatra One', cursive;
+      font-size: 1.45rem;
+      color: var(--gold-light);
+    }
+
+    .time-label {
+      font-size: 0.78rem;
+      color: #e8d5b5;
+    }
+
+    /* Event Cards */
+    .event-card {
+      background: rgba(255, 249, 237, 0.08);
+      border: 1px solid rgba(229, 184, 75, 0.55);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 14px;
+      text-align: center;
+    }
+
+    .event-card.highlight {
+      background: linear-gradient(135deg, rgba(229, 184, 75, 0.22), rgba(10, 77, 60, 0.55));
+      border: 2px solid var(--gold);
+    }
+
+    .event-title {
+      font-family: 'Yatra One', cursive;
+      font-size: 1.3rem;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .event-detail {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--cream);
+    }
+
+    /* Action Buttons */
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .action-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .action-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-map {
+      background: var(--cream);
+      color: var(--deep-maroon);
+      border: 2px solid var(--gold);
+    }
+
+    .btn-rsvp {
+      background: #25D366;
+      color: #ffffff;
+      box-shadow: 0 4px 15px rgba(37, 211, 102, 0.35);
+    }
+
+    .btn-share {
+      background: linear-gradient(45deg, var(--gold-dark), var(--gold));
+      color: var(--deep-maroon);
+    }
+
+    /* Host Footer */
+    .host-footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px dashed rgba(229, 184, 75, 0.5);
+      font-size: 0.92rem;
+      line-height: 1.7;
+      color: #f7e6c4;
+    }
+
+    /* Falling Marigold Petals */
+    .petal {
+      position: fixed;
+      top: -20px;
+      width: 14px;
+      height: 14px;
+      background: radial-gradient(circle, #ffb703, #fb8500);
+      border-radius: 60% 0 60% 0;
+      opacity: 0.8;
+      pointer-events: none;
+      z-index: 1;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(360deg);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Opening Sacred Curtain -->
+  <div id="curtain-overlay">
+    <div class="ganesh-emblem">ॐ</div>
+    <div class="shree-header" style="font-size: 1.4rem;">॥ श्री गणेशाय नमः ॥</div>
+    <p style="margin-top: 10px; max-width: 300px; line-height: 1.6; color: #fae19d;">
+      मंगलमय विवाह सोहळ्याचे सस्नेह निमंत्रण उघडण्यासाठी खालील बटनावर क्लिक करा
+    </p>
+    <button class="open-btn" onclick="openInvitation()">निमंत्रण पत्रिका उघडा 🪔</button>
+  </div>
+
+  <!-- Festive Sound Toggle -->
+  <button class="sound-toggle" id="soundBtn" onclick="toggleChime()">🔔 मंगल सूर: बंद</button>
+
+  <main class="card-wrapper">
+    <div class="paithani-border"></div>
+
+    <!-- Mundavalya Pearl Strings -->
+    <div class="mundavalya-arch" id="mundavalya"></div>
+
+    <!-- Header & Shloka -->
+    <section class="section">
+      <div class="shree-header">॥ श्री गणेशाय नमः ॥</div>
+      <div class="shloka">
+        वक्रतुंड महाकाय सूर्यकोटी समप्रभ ।<br>
+        निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥
+      </div>
+      <div class="invite-badge">सस्नेह निमंत्रण</div>
+      <p class="intro-text">
+        आमच्या येथे श्री कुलस्वामिनीच्या कृपेकरून
+      </p>
+    </section>
+
+    <!-- Couple Details -->
+    <section class="couple-box section">
+      <div class="person-title">चि.</div>
+      <div class="person-name">अथर्व</div>
+      <div class="parents-name">
+        (सौ. अलका व श्री. राजेंद्र देशमुख यांचे ज्येष्ठ चिरंजीव,<br>रा. पुणे)
+      </div>
+
+      <div class="weds-divider">शुभविवाह</div>
+
+      <div class="person-title">चि. सौ. कां.</div>
+      <div class="person-name">श्रावणी</div>
+      <div class="parents-name">
+        (सौ. Sunita व श्री. सुभाष कुलकर्णी यांची ज्येष्ठ कन्या,<br>रा. मुंबई)
+      </div>
+    </section>
+
+    <!-- Countdown Timer -->
+    <section class="section">
+      <div style="color: var(--gold-light); font-weight: 600;">शुभमुहूर्तास उरलेला वेळ</div>
+      <div class="countdown-grid">
+        <div class="time-box">
+          <div class="time-num" id="days">००</div>
+          <div class="time-label">दिवस</div>
+        </div>
+        <div class="time-box">
+          <div class="time-num" id="hours">००</div>
+          <div class="time-label">तास</div>
+        </div>
+        <div class="time-box">
+          <div class="time-num" id="minutes">००</div>
+          <div class="time-label">मिनिटे</div>
+        </div>
+        <div class="time-box">
+          <div class="time-num" id="seconds">००</div>
+          <div class="time-label">सेकंद</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wedding Events -->
+    <section class="section">
+      <div class="event-card">
+        <div class="event-title">🌼 हळद व मेहंदी समारंभ</div>
+        <div class="event-detail">
+          <strong>शनिवार, दि. २० फेब्रुवारी २०२७</strong><br>
+          सायंकाळी ५:०० वाजता
+        </div>
+      </div>
+
+      <div class="event-card highlight">
+        <div class="event-title">🪔 शुभविवाह मुहूर्त</div>
+        <div class="event-detail">
+          <strong>रविवार, दि. २१ फेब्रुवारी २०२७</strong><br>
+          दुपारी १२:२५ वाजता (गोरज / अभिजित मुहूर्तावर)
+        </div>
+      </div>
+
+      <div class="event-card">
+        <div class="event-title">💐 स्वागत समारंभ (Reception)</div>
+        <div class="event-detail">
+          <strong>रविवार, दि. २१ फेब्रुवारी २०२७</strong><br>
+          सायंकाळी ७:०० वाजल्यापासून
+        </div>
+      </div>
+
+      <div class="event-card">
+        <div class="event-title">📍 विवाह स्थळ</div>
+        <div class="event-detail">
+          <strong>सिद्धीविनायक बँक्वेट्स अँड लॉन्स</strong><br>
+          बाणेर रोड, पुणे - ४११०४५
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Map, RSVP & WhatsApp Share -->
+    <section class="btn-group">
+      <a class="action-btn btn-map" href="https://maps.google.com/?q=Baner+Road+Pune" target="_blank" rel="noopener">
+        📍 विवाह स्थळाचा नकाशा (Google Maps)
+      </a>
+      <a class="action-btn btn-rsvp" id="rsvpLink" href="
